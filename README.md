@@ -41,9 +41,11 @@ The database is a file, so host on a server with a persistent disk (a VPS, Railw
 
 ## Photography
 
-79 photographs from Unsplash (free Unsplash License) illustrate stories, emirates, places and events. They live in `public/images/<slot>.jpg`, are listed with alt text and photographer in `lib/content/photos.json`, and are credited on `/credits`. To swap one, change its entry in `photos.json`, delete the old file and run `node scripts/fetch-photos.mjs`.
+129 photographs illustrate stories, emirates, places, events and people's cards: 128 from Unsplash (free Unsplash License) and one from Wikimedia Commons. They live in `public/images/<slot>.jpg`, are listed with alt text and credit in `lib/content/photos.json`, and are credited on `/credits`. An entry is `[unsplashId, alt, username]`, or `[imageUrl, alt, credit, sourcePageUrl]` for a photo from elsewhere. To swap one, change its entry in `photos.json`, delete the old file and run `node scripts/fetch-photos.mjs`.
 
-Rules followed: no recognisable faces, and captions describe what a photo actually shows (never presenting a stock image as one of the people in a story). Portraits of profiled people remain styled placeholders until real commissioned portraits replace them; pass a `photo` to `<Placeholder>` to use one.
+Story photos show places and subjects, and their captions describe what the photo actually shows (never presenting a stock image as someone in the story).
+
+People's cards (`<Portrait>`) show a portrait keyed by name as `portrait/<name-slug>` (e.g. `portrait/dr-noura-al-ketbi`). Sheikh Hamdan, the one real public figure, has a real, licensed photo (Government Open Data License – India, via Wikimedia Commons). The sample profiles use stock portraits as stand-ins, which the credits page says. Never put a stock face on a real person: use a licensed photo of them, or leave the entry out and the card falls back to the initials design. To use a commissioned portrait, replace the entry, or pass it as `photo` to `<Portrait>`.
 
 ## Common edits
 

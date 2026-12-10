@@ -168,6 +168,9 @@ img { max-width: 100%; }
 .ph.portraitCard[data-size='sm'] .portraitInitials { font-size: 40cqw; }
 .ph.portraitCard[data-size='lg'] .portraitInitials { font-size: 30cqw; }
 
+/* Portrait photos: keep faces in frame when the box crops a tall or wide picture. */
+.ph.portraitPhoto .phImg { object-position: 50% 22%; }
+
 /* Real photographs: the picture fills the box and takes over the zoom from the stripes. */
 .ph.hasPhoto { background: #e2d8c7; color: transparent; }
 .ph.hasPhoto::before { display: none; }

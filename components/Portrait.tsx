@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import type { Photo } from '@/lib/content/photos';
+import { personPhoto, type Photo } from '@/lib/content/photos';
 
 const HONORIFICS = /^(sheikh|sheikha|dr\.?|prof\.?|h\.?h\.?)$/i;
 
@@ -31,10 +31,12 @@ export default function Portrait({ name, nameAr, field, ratio = '3/4', photo, cl
   /** Text scale for very small or very large cards. */
   size?: 'sm' | 'md' | 'lg';
 }) {
-  if (photo) {
+  // An explicit photo wins; otherwise the portrait listed for this name in photos.json.
+  const pic = photo ?? personPhoto(name);
+  if (pic) {
     return (
-      <span className={['ph', 'hasPhoto', className].filter(Boolean).join(' ')} style={{ aspectRatio: ratio, ...style }}>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="phImg" />
+      <span className={['ph', 'hasPhoto', 'portraitPhoto', className].filter(Boolean).join(' ')} style={{ aspectRatio: ratio, ...style }}>
+        <Image src={pic.src} alt={pic.alt} fill sizes={sizes} className="phImg" />
       </span>
     );
   }

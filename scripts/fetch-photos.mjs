@@ -11,9 +11,11 @@ for (const [slot, [id]] of Object.entries(photos)) {
   const out = path.join(root, 'public/images', `${slot}.jpg`);
   if (fs.existsSync(out)) { skipped++; continue; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const url = `https://images.unsplash.com/${id}?w=1800&q=78&fm=jpg&fit=max`;
+  // Entries hold an Unsplash photo id, or a full image URL for photos from elsewhere (e.g. Wikimedia Commons).
+  const url = id.startsWith('http') ? id : `https://images.unsplash.com/${id}?w=1800&q=78&fm=jpg&fit=max`;
   try {
-    const res = await fetch(url);
+    // Wikimedia asks automated clients to send a descriptive User-Agent.
+    const res = await fetch(url, { headers: { 'User-Agent': 'amazing-emiratis-photo-fetch/1.0' } });
     const type = res.headers.get('content-type') || '';
     if (!res.ok || !type.startsWith('image/')) throw new Error(`${res.status} ${type}`);
     fs.writeFileSync(out, Buffer.from(await res.arrayBuffer()));

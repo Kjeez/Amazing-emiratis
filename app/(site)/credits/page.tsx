@@ -17,9 +17,11 @@ export default function CreditsPage() {
         <h1 className={styles.title}>Photo <em className="gold">credits</em></h1>
         <p className={styles.intro}>
           Photographs on this site are by the photographers below, used under the{' '}
-          <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.
-          They illustrate places and subjects; they are not pictures of the people named in our stories.
-          Portraits of profiled Emiratis will be our own commissioned photography.
+          <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>,
+          except where a credit links to Wikimedia Commons, where the licence is given on the linked page.
+          Story photographs illustrate places and subjects; they are not pictures of the people named in our stories.
+          Portraits on profiles are stock photographs standing in for our own commissioned photography, except where
+          the credit names an official source.
         </p>
       </header>
       <ul className={styles.grid}>
@@ -29,7 +31,7 @@ export default function CreditsPage() {
               <Image src={p.src} alt={p.alt} fill sizes="(max-width: 600px) 50vw, 200px" className={styles.img} />
             </span>
             <span className={styles.alt}>{p.alt}</span>
-            <a href={p.creditHref} target="_blank" rel="noopener noreferrer" className={styles.credit}>@{p.credit}</a>
+            <a href={p.creditHref} target="_blank" rel="noopener noreferrer" className={styles.credit}>{p.creditHref.startsWith('https://unsplash.com/') ? `@${p.credit}` : p.credit}</a>
           </li>
         ))}
       </ul>
