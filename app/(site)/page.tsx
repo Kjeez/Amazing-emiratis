@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 const href = (s: Story) => `/stories/${s.slug}`;
 
 /**
- * Slides for the Master Stories hero, from lib/content/master.ts: a gold tag (Featured story, Profile, News),
- * headline, summary, photo and buttons. No date, byline or read time.
+ * Slides for the Master Stories hero, from lib/content/master.ts: headline, summary, photo and buttons.
+ * No tag, date, byline or read time.
  */
 function masterSlides(): HeroSlide[] {
   return MASTER_STORIES.flatMap((m): HeroSlide[] => {
@@ -40,7 +40,6 @@ function masterSlides(): HeroSlide[] {
       if (cat) links.push({ label: `More in ${cat.label}`, href: `/category/${cat.key}` });
       return [{
         ...text,
-        eyebrow: 'Featured story',
         href: href(st),
         title: m.headline ?? st.title,
         dek: m.summary ?? st.dek,
@@ -53,7 +52,6 @@ function masterSlides(): HeroSlide[] {
       const pr = getPressRelease(m.press);
       return pr ? [{
         ...text,
-        eyebrow: 'News',
         href: `/press/${pr.slug}`,
         title: m.headline ?? pr.title,
         dek: m.summary ?? pr.summary,
@@ -69,7 +67,6 @@ function masterSlides(): HeroSlide[] {
     if (video) links.push({ label: 'Watch the video', href: `/watch/${video.slug}`, kind: 'video' });
     return [{
       ...text,
-      eyebrow: 'Profile',
       href: st ? href(st) : `/profiles/${person.slug}`,
       title: m.headline ?? st?.title ?? person.name,
       dek: m.summary ?? person.short,
