@@ -8,7 +8,7 @@ import styles from './HeroCarousel.module.css';
 
 export type HeroSlide = {
   href: string;
-  /** Optional label above the headline (the homepage leaves it out). */
+  /** Optional label above the headline, shown as a small gold tag (e.g. "Featured story"). */
   eyebrow?: string;
   title: string;
   /** Optional second line under the headline. */
@@ -16,8 +16,10 @@ export type HeroSlide = {
   dek?: string;
   byline?: string;
   photo?: Photo;
-  /** Extra calls to action, e.g. "Read the profile", "Watch the video". */
-  links?: { label: string; href: string; kind?: 'video' }[];
+  /** Optional object-position for the photo, e.g. '72% 30%', to keep the subject in frame on narrow screens. */
+  focus?: string;
+  /** Calls to action, e.g. "Read the story", "Watch the video". `primary` is the solid gold button. */
+  links?: { label: string; href: string; kind?: 'primary' | 'video' }[];
 };
 
 const INTERVAL_MS = 7000;
@@ -90,7 +92,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       {slides.map((slide, i) => (
         <div key={slide.href} className={styles.media} data-state={i === active ? 'active' : i === prev ? 'prev' : undefined} aria-hidden="true">
           {slide.photo
-            ? <Image src={slide.photo.src} alt="" fill priority={i === 0} sizes="100vw" className={styles.img} />
+            ? <Image src={slide.photo.src} alt="" fill priority={i === 0} sizes="100vw" className={styles.img} style={slide.focus ? { objectPosition: slide.focus } : undefined} />
             : <span className={styles.stripes} />}
         </div>
       ))}
@@ -129,6 +131,9 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
                 )}
                 {l.label}
+                {l.kind === 'primary' && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                )}
               </Link>
             ))}
           </div>

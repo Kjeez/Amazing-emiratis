@@ -21,7 +21,7 @@
 .link { font-size: 14px; color: rgba(248, 246, 241, .72); }
 .link:hover { color: var(--gold-light); }
 
-.wordmark { margin-top: 88px; font-family: var(--serif); font-size: clamp(48px, 11.5vw, 190px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; color: var(--gold-light); }
+.wordmark { display: block; margin-top: 88px; width: 100%; max-width: 1140px; height: auto; }
 .bottom { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(248, 246, 241, .1); font-size: 12px; color: rgba(248, 246, 241, .5); }
 
 /* A page whose last block is dark and should sit directly on the footer adds the global class "flushFooter" to it. */

@@ -9,6 +9,7 @@ import VideoEmbed from '@/components/media/VideoEmbed';
 import Placeholder from '@/components/Placeholder';
 import Portrait from '@/components/Portrait';
 import { AMAZING_100, amazing100 } from '@/lib/content/amazing-100';
+import { getCategory } from '@/lib/content/categories';
 import { EMIRATES } from '@/lib/content/emirates';
 import { MASTER_STORIES } from '@/lib/content/master';
 import { MEDIA } from '@/lib/content/media';
@@ -25,28 +26,50 @@ export const metadata: Metadata = {
 const href = (s: Story) => `/stories/${s.slug}`;
 
 /**
- * Slides for the Master Stories hero, from lib/content/master.ts. Headline, summary and photo
- * only: no date, category, byline or read time.
+ * Slides for the Master Stories hero, from lib/content/master.ts: a gold tag (Featured story, Profile, News),
+ * headline, summary, photo and buttons. No date, byline or read time.
  */
 function masterSlides(): HeroSlide[] {
   return MASTER_STORIES.flatMap((m): HeroSlide[] => {
     const text = { subhead: m.subheadline };
     if (m.kind === 'story') {
       const st = getStory(m.story);
-      return st ? [{ ...text, href: href(st), title: m.headline ?? st.title, dek: m.summary ?? st.dek, photo: storyPhoto(st.slug) }] : [];
+      if (!st) return [];
+      const cat = getCategory(st.category);
+      const links: NonNullable<HeroSlide['links']> = [{ label: 'Read the story', href: href(st), kind: 'primary' }];
+      if (cat) links.push({ label: `More in ${cat.label}`, href: `/category/${cat.key}` });
+      return [{
+        ...text,
+        eyebrow: 'Featured story',
+        href: href(st),
+        title: m.headline ?? st.title,
+        dek: m.summary ?? st.dek,
+        photo: m.hero ? { src: m.hero.src, alt: '', credit: '', creditHref: '' } : storyPhoto(st.slug),
+        focus: m.hero?.focus,
+        links,
+      }];
     }
     if (m.kind === 'news') {
       const pr = getPressRelease(m.press);
-      return pr ? [{ ...text, href: `/press/${pr.slug}`, title: m.headline ?? pr.title, dek: m.summary ?? pr.summary, photo: m.photo ? photo(m.photo) : undefined }] : [];
+      return pr ? [{
+        ...text,
+        eyebrow: 'News',
+        href: `/press/${pr.slug}`,
+        title: m.headline ?? pr.title,
+        dek: m.summary ?? pr.summary,
+        photo: m.photo ? photo(m.photo) : undefined,
+        links: [{ label: 'Read the announcement', href: `/press/${pr.slug}`, kind: 'primary' }, { label: 'All news', href: '/press' }],
+      }] : [];
     }
     const person = getPerson(m.person);
     if (!person) return [];
     const st = m.story ? getStory(m.story) : undefined;
     const video = m.media ? MEDIA.find((x) => x.slug === m.media) : undefined;
-    const links: NonNullable<HeroSlide['links']> = [{ label: 'Read the profile', href: `/profiles/${person.slug}` }];
+    const links: NonNullable<HeroSlide['links']> = [{ label: 'Read the profile', href: `/profiles/${person.slug}`, kind: 'primary' }];
     if (video) links.push({ label: 'Watch the video', href: `/watch/${video.slug}`, kind: 'video' });
     return [{
       ...text,
+      eyebrow: 'Profile',
       href: st ? href(st) : `/profiles/${person.slug}`,
       title: m.headline ?? st?.title ?? person.name,
       dek: m.summary ?? person.short,
@@ -56,8 +79,20 @@ function masterSlides(): HeroSlide[] {
   });
 }
 
-/** Homepage section for one curated collection of profiles. */
-function CollectionSection({ collection, id }: { collection: Collection; id: string }) {
+/** The eight-pointed star from the logo, used as gold decoration on the Awards band. */
+function Sparkle({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 0 54 38 74 26 62 46 100 50 62 54 74 74 54 62 50 100 46 62 26 74 38 54 0 50 38 46 26 26 46 38Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * Homepage section for one curated collection of profiles. With `quotes`, each card shows the person's
+ * own pull quote over the bottom of the portrait (only quotes recorded on their profile, never invented).
+ */
+function CollectionSection({ collection, id, quotes = false }: { collection: Collection; id: string; quotes?: boolean }) {
   const people = collectionPeople(collection);
   if (!people.length) return null;
   return (
@@ -69,7 +104,14 @@ function CollectionSection({ collection, id }: { collection: Collection; id: str
       <div className={styles.collection}>
         {people.map((p) => (
           <Link key={p.slug} href={`/profiles/${p.slug}`} className={styles.card}>
-            <Portrait name={p.name} nameAr={p.nameAr} field={p.category} ratio="3/4" className={styles.cardPh} />
+            {quotes && p.quote ? (
+              <span className={styles.quoteMedia}>
+                <Portrait name={p.name} nameAr={p.nameAr} field={p.category} ratio="3/4" className={styles.cardPh} />
+                <span className={styles.quote}>“{p.quote}”</span>
+              </span>
+            ) : (
+              <Portrait name={p.name} nameAr={p.nameAr} field={p.category} ratio="3/4" className={styles.cardPh} />
+            )}
             <span className={styles.cardCat}>{(p.basedIn ?? p.category).toUpperCase()}</span>
             <span className={styles.cardName}>{p.name}</span>
             <span className={styles.cardRole}>{p.role}</span>
@@ -129,7 +171,7 @@ export default function HomePage() {
 
             <CollectionSection collection={COLLECTIONS.beyond} id="beyond-title" />
 
-            <CollectionSection collection={COLLECTIONS.she} id="she-title" />
+            <CollectionSection collection={COLLECTIONS.she} id="she-title" quotes />
           </div>
 
           <aside className={styles.rail} aria-labelledby="news-title">
@@ -230,6 +272,8 @@ export default function HomePage() {
 
         {/* 9. Awards & nomination */}
         <section className={styles.awards} aria-labelledby="awards-title">
+          <Sparkle className={styles.sparkleBig} />
+          <Sparkle className={styles.sparkleSmall} />
           <div className={styles.awardsMain}>
             <span className={styles.awardsEyebrow}>AWARDS &amp; NOMINATIONS</span>
             <h2 id="awards-title" className={styles.awardsTitle}>Awards <em className={styles.awardsEm}>2026</em></h2>

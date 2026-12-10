@@ -50,7 +50,18 @@
   flex-direction: column;
   gap: 22px;
 }
-.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .2em; color: var(--gold-light); animation: ae-rise .8s var(--ease-out) .1s both; }
+.eyebrow {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--night);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  animation: ae-rise .8s var(--ease-out) .1s both;
+}
 .title {
   margin: 0;
   font-family: var(--serif);
@@ -90,8 +101,9 @@
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 .cta:hover { background: #fff; border-color: #fff; color: var(--night); }
-.cta[data-kind='video'] { background: var(--gold); border-color: var(--gold); color: var(--night); }
-.cta[data-kind='video']:hover { background: var(--gold-light); border-color: var(--gold-light); }
+/* The main action is solid gold; the others (video included) stay outlined. */
+.cta[data-kind='primary'] { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.cta[data-kind='primary']:hover { background: var(--gold-light); border-color: var(--gold-light); }
 
 /* Phones: a shorter hero, tighter type, and shading that sits under the text at the bottom. */
 @media (max-width: 640px) {

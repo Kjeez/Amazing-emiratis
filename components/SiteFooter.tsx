@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from '@/lib/content/site';
 import FooterSubscribe from './FooterSubscribe';
@@ -22,7 +23,15 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className={styles.wordmark} aria-hidden="true">Amazing <em>Emiratis</em></div>
+        {/* Title logo: public/brand/title-logo.png, made transparent and compressed from public/images/logo/. */}
+        <Image
+          src="/brand/title-logo.png"
+          alt="Amazing Emiratis — The people. The stories. The Emirates."
+          width={1400}
+          height={326}
+          sizes="(max-width: 1240px) 92vw, 1140px"
+          className={styles.wordmark}
+        />
         <div className={styles.bottom}>
           <span>© 2026 Amazing Emiratis</span>
           <span>Abu Dhabi · Dubai · Sharjah · Ajman · Umm Al Quwain · Ras Al Khaimah · Fujairah</span>
