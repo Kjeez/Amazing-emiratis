@@ -99,6 +99,14 @@ export default function SiteHeader({ mega = {} }: { mega?: Record<string, MegaPa
               <Link key={n.href} href={n.href} className={styles.menuItem} style={{ '--i': i } as CSSProperties} aria-current={isActive(n.href) ? 'page' : undefined}>
                 <span className={styles.menuNum}>{String(i + 1).padStart(2, '0')}</span>
                 <span className={styles.menuLabel}>{n.label}</span>
+                {/* A small photo from the section's latest story, where there is one. */}
+                {mega[n.href]?.cards[0]?.img && (
+                  <span className={styles.menuThumb} aria-hidden="true">
+                    {mega[n.href].cards[0].img!.startsWith('/')
+                      ? <Image src={mega[n.href].cards[0].img!} alt="" fill sizes="48px" />
+                      : <img src={mega[n.href].cards[0].img} alt="" loading="lazy" />}
+                  </span>
+                )}
               </Link>
             ))}
           </nav>

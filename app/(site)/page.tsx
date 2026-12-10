@@ -4,6 +4,7 @@ import Countdown from '@/components/Countdown';
 import EmiratesSwitcher, { type SwitcherEmirate } from '@/components/home/EmiratesSwitcher';
 import HeroCarousel, { type HeroSlide } from '@/components/home/HeroCarousel';
 import IssueCover from '@/components/home/IssueCover';
+import Rail from '@/components/home/Rail';
 import MediaCard from '@/components/media/MediaCard';
 import VideoEmbed from '@/components/media/VideoEmbed';
 import Placeholder from '@/components/Placeholder';
@@ -14,7 +15,7 @@ import { EMIRATES } from '@/lib/content/emirates';
 import { MASTER_STORIES } from '@/lib/content/master';
 import { MEDIA } from '@/lib/content/media';
 import { collectionPeople, COLLECTIONS, getPerson, SPOTLIGHT, SPOTLIGHT_LEAD, type Collection, type Person } from '@/lib/content/people';
-import { emiratePhoto, photo, storyPhoto } from '@/lib/content/photos';
+import { blurFor, emiratePhoto, photo, storyPhoto } from '@/lib/content/photos';
 import { getPressRelease, PRESS_RELEASES } from '@/lib/content/press';
 import { getStory, shortDate, storiesByDate, type Story } from '@/lib/content/stories';
 import styles from './page.module.css';
@@ -43,7 +44,7 @@ function masterSlides(): HeroSlide[] {
         href: href(st),
         title: m.headline ?? st.title,
         dek: m.summary ?? st.dek,
-        photo: m.hero ? { src: m.hero.src, alt: '', credit: '', creditHref: '' } : storyPhoto(st.slug),
+        photo: m.hero ? { src: m.hero.src, alt: '', credit: '', creditHref: '', blur: blurFor(m.hero.src) } : storyPhoto(st.slug),
         focus: m.hero?.focus,
         links,
       }];
@@ -98,7 +99,7 @@ function CollectionSection({ collection, id, quotes = false }: { collection: Col
         <h2 id={id} className={styles.h2}>{collection.title} <em className={styles.em}>{collection.titleEm}</em></h2>
         <Link href={`/${collection.slug}`} className="underlineLink">See more…</Link>
       </div>
-      <div className={styles.collection}>
+      <Rail className={styles.collection}>
         {people.map((p) => (
           <Link key={p.slug} href={`/profiles/${p.slug}`} className={styles.card}>
             {quotes && p.quote ? (
@@ -114,7 +115,7 @@ function CollectionSection({ collection, id, quotes = false }: { collection: Col
             <span className={styles.cardRole}>{p.role}</span>
           </Link>
         ))}
-      </div>
+      </Rail>
     </section>
   );
 }
@@ -248,7 +249,7 @@ export default function HomePage() {
         </section>
 
         {/* 8. Videos */}
-        <section className={styles.watch} aria-labelledby="watch-title">
+        <section className={`${styles.watch} onDark`} aria-labelledby="watch-title">
           <div className={styles.watchHead}>
             <h2 id="watch-title" className={styles.watchTitle}>Videos <em>&amp;</em> Podcasts</h2>
             <Link href="/watch" className={styles.watchAll}>All videos and podcasts →</Link>
@@ -261,9 +262,9 @@ export default function HomePage() {
                 <Link href={`/watch/${featuredVideo.slug}`} className={styles.watchFeaturedTitle}>{featuredVideo.title}</Link>
               </div>
             )}
-            <div className={styles.watchList}>
-              {moreMedia.map((m) => <MediaCard key={m.slug} item={m} dark sizes="(max-width: 768px) 100vw, 30vw" />)}
-            </div>
+            <Rail className={styles.watchList}>
+              {moreMedia.map((m) => <MediaCard key={m.slug} item={m} dark sizes="(max-width: 768px) 80vw, 30vw" />)}
+            </Rail>
           </div>
         </section>
 

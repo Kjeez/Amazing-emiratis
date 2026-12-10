@@ -41,7 +41,7 @@ The database is a file, so host on a server with a persistent disk (a VPS, Railw
 
 ## Photography
 
-129 photographs illustrate stories, emirates, places, events and people's cards: 128 from Unsplash (free Unsplash License) and one from Wikimedia Commons. They live in `public/images/<slot>.jpg`, are listed with alt text and credit in `lib/content/photos.json`, and are credited on `/credits`. An entry is `[unsplashId, alt, username]`, or `[imageUrl, alt, credit, sourcePageUrl]` for a photo from elsewhere. To swap one, change its entry in `photos.json`, delete the old file and run `node scripts/fetch-photos.mjs`.
+129 photographs illustrate stories, emirates, places, events and people's cards: 128 from Unsplash (free Unsplash License) and one from Wikimedia Commons. They live in `public/images/<slot>.jpg`, are listed with alt text and credit in `lib/content/photos.json`, and are credited on `/credits`. An entry is `[unsplashId, alt, username]`, or `[imageUrl, alt, credit, sourcePageUrl]` for a photo from elsewhere. To swap one, change its entry in `photos.json`, delete the old file and run `node scripts/fetch-photos.mjs`. After adding or swapping any image in `public/images`, run `npm run photos:blur` to refresh the tiny blurred previews (`lib/content/photo-blur.json`) shown while photos load.
 
 Story photos show places and subjects, and their captions describe what the photo actually shows (never presenting a stock image as someone in the story).
 

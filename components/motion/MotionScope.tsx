@@ -13,6 +13,8 @@ const MAX_DELAY_MS = 480;
 
 // The first mount happens during hydration, after the server HTML is already on screen.
 let hydrated = false;
+// Phones: quicker, earlier reveals so a fast scroll never lands on blank space.
+let fast = false;
 
 /**
  * Wraps a page: fades the route in, then reveals content as it scrolls into view.
@@ -29,6 +31,7 @@ export default function MotionScope({ children }: { children: React.ReactNode })
     hydrated = true;
     if (!root || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    fast = window.matchMedia('(max-width: 640px)').matches;
     const targets = collect(root);
     const timers: number[] = [];
     const kinds = new Map(targets);
@@ -42,7 +45,8 @@ export default function MotionScope({ children }: { children: React.ReactNode })
         shown.forEach((el) => io.unobserve(el));
         revealBatch(shown, kinds, timers);
       },
-      { rootMargin: '0px 0px -6% 0px' },
+      // On phones, start revealing a little before content reaches the screen.
+      { rootMargin: fast ? '0px 0px 20% 0px' : '0px 0px -6% 0px' },
     );
 
     for (const [el] of targets) {
@@ -95,6 +99,8 @@ function collect(root: HTMLElement): [HTMLElement, Kind][] {
     // data-no-rv opts a subtree out entirely; data-no-rv="text" keeps its image curtains.
     const optOut = el.closest('[data-no-rv]');
     if (optOut && !(optOut.getAttribute('data-no-rv') === 'text' && el.classList.contains('ph'))) continue;
+    // Sideways rails on phones: most cards start off-screen, so leave them be rather than show blanks.
+    if (fast && el.closest('[data-rail]')) continue;
     if (el.classList.contains('ph')) {
       out.push([el, 'curtain']);
       continue;
@@ -122,7 +128,7 @@ function hide(el: HTMLElement, kind: Kind) {
   if (kind === 'curtain') s.clipPath = 'inset(0 0 100% 0)';
   else {
     s.opacity = '0';
-    s.transform = 'translate3d(0, 28px, 0)';
+    s.transform = `translate3d(0, ${fast ? 16 : 28}px, 0)`;
   }
   el.setAttribute('data-rv', '');
 }
@@ -141,7 +147,7 @@ function revealBatch(els: HTMLElement[], kinds: Map<HTMLElement, Kind>, timers: 
     if (Math.abs(r.top - lastTop) > 4 || Math.abs(r.left - lastLeft) > 4) slot++;
     lastTop = r.top;
     lastLeft = r.left;
-    reveal(el, kinds.get(el)!, Math.min(slot * STAGGER_MS, MAX_DELAY_MS), timers);
+    reveal(el, kinds.get(el)!, Math.min(slot * (fast ? STAGGER_MS / 2 : STAGGER_MS), fast ? MAX_DELAY_MS / 2 : MAX_DELAY_MS), timers);
   }
 }
 
@@ -149,10 +155,11 @@ function reveal(el: HTMLElement, kind: Kind, delay: number, timers: number[]) {
   const s = el.style;
   s.setProperty('--rv-delay', `${delay}ms`);
   if (kind === 'curtain') {
-    s.transition = `clip-path 1.15s ${EASE_CURTAIN} ${delay}ms`;
+    s.transition = `clip-path ${fast ? 0.7 : 1.15}s ${EASE_CURTAIN} ${delay}ms`;
     s.clipPath = 'inset(0)';
   } else {
-    s.transition = `opacity .9s ${EASE_OUT} ${delay}ms, transform .9s ${EASE_OUT} ${delay}ms`;
+    const d = fast ? 0.55 : 0.9;
+    s.transition = `opacity ${d}s ${EASE_OUT} ${delay}ms, transform ${d}s ${EASE_OUT} ${delay}ms`;
     s.opacity = '1';
     s.transform = 'none';
   }

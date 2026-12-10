@@ -24,7 +24,7 @@ export default function Placeholder({ label, ratio, dark, className, style, phot
   if (photo) {
     return (
       <span className={classes} style={{ aspectRatio: ratio, ...style }}>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="phImg" />
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="phImg" placeholder={photo.blur ? 'blur' : 'empty'} blurDataURL={photo.blur} />
       </span>
     );
   }

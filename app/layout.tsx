@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: 'Amazing Emiratis', type: 'website' },
 };
 
-export const viewport: Viewport = { themeColor: '#F8F6F1' };
+// viewport-fit=cover lets the page use the whole iPhone screen; paddings use env(safe-area-inset-*).
+export const viewport: Viewport = { themeColor: '#F8F6F1', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

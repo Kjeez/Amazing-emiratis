@@ -192,4 +192,22 @@
   .collection::-webkit-scrollbar { display: none; }
   .collection > * { flex: 0 0 62%; scroll-snap-align: start; }
   .railMain .spotGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Phones: half the desktop spacing between sections, so the page doesn't feel empty between blocks. */
+  .section { padding-top: 64px; }
+  .rail, .list100, .watch, .awards { margin-top: 64px; }
+  .watch + .awards { margin-top: 24px; }
+  .sectionHead, .h2Block { margin-bottom: 28px; }
+  /* Section titles: smaller, with "See more" kept small on the right instead of on its own line. */
+  .h2 { font-size: 34px; line-height: 1.08; }
+  .sectionHead { flex-wrap: nowrap; align-items: flex-end; }
+  .sectionHead > .h2 { flex: 1 1 auto; min-width: 0; }
+  .sectionHead > a { flex: 0 0 auto; font-size: 13px; white-space: nowrap; margin-bottom: 6px; }
+  /* Spotlight lead: a square crop so the name and text come into view sooner. */
+  .spotlight .leadPh { aspect-ratio: 1 / 1 !important; }
+  /* Videos: the list becomes a sideways rail like the people rails. */
+  .watchBody { gap: 32px; }
+  .watchList { flex: 1 1 100%; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 18px; margin-inline: calc(-1 * clamp(24px, 5vw, 72px)); padding-inline: clamp(24px, 5vw, 72px); scroll-padding-inline: clamp(24px, 5vw, 72px); }
+  .watchList::-webkit-scrollbar { display: none; }
+  .watchList > * { flex: 0 0 78%; scroll-snap-align: start; }
+  .watchBody > [aria-hidden='true'] { margin-top: -14px; }
 }

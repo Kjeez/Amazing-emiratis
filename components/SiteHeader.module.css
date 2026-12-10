@@ -18,7 +18,7 @@
 .menu::-webkit-scrollbar { display: none; }
 .menuRoot[data-open='true'] .menu { transform: translateX(0); }
 
-.menuTop { display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid rgba(248, 246, 241, .1); }
+.menuTop { display: flex; align-items: center; justify-content: space-between; padding: calc(24px + env(safe-area-inset-top, 0px)) 32px 24px max(32px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid rgba(248, 246, 241, .1); }
 .menuLogo { font-family: var(--serif); font-size: 22px; font-weight: 600; }
 .menuLogo em { font-weight: 500; color: var(--gold-light); }
 .close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(248, 246, 241, .25); background: transparent; color: var(--cream); cursor: pointer; font-size: 18px; transition: border-color .15s, color .15s; }
@@ -28,7 +28,11 @@
 .menuItem { display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid rgba(248, 246, 241, .08); color: var(--cream); }
 .menuItem:hover, .menuItem[aria-current='page'] { color: var(--gold-light); }
 .menuNum { font-size: 11px; letter-spacing: .1em; color: rgba(248, 246, 241, .45); min-width: 22px; }
-.menuLabel { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+.menuLabel { font-family: var(--serif); font-size: 30px; line-height: 1.1; flex: 1 1 auto; }
+.menuItem { align-items: center; }
+.menuThumb { position: relative; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 8px; overflow: hidden; background: rgba(248, 246, 241, .08); opacity: .85; transition: opacity .25s ease; }
+.menuThumb img { width: 100%; height: 100%; object-fit: cover; }
+.menuItem:hover .menuThumb, .menuItem[aria-current='page'] .menuThumb { opacity: 1; }
 
 .menuArchive { display: flex; flex-direction: column; gap: 12px; padding: 8px 32px 24px; }
 .menuEyebrow { font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--gold-light); margin-bottom: 4px; }
@@ -46,7 +50,7 @@
 .menuItem .menuLabel { transition: transform .35s var(--ease-out); }
 .menuItem:hover .menuLabel { transform: translateX(8px); }
 
-.menuBottom { margin-top: auto; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid rgba(248, 246, 241, .1); }
+.menuBottom { margin-top: auto; padding: 24px 32px calc(32px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; border-top: 1px solid rgba(248, 246, 241, .1); }
 .socials { display: flex; gap: 20px; font-size: 13px; }
 .menuSocial { color: rgba(248, 246, 241, .6); }
 .menuSocial:hover { color: var(--gold-light); }
@@ -55,6 +59,7 @@
 
 .masthead {
   position: sticky; top: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
   background: rgba(248, 246, 241, .94);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -117,18 +122,22 @@
   .mastInner { flex-wrap: nowrap; }
 }
 
-/* Phones: one compact row — menu, logo, search. Sections, language and Nominate live in the menu. */
+/* Phones: one compact row — menu, logo, Nominate, search. Sections and language live in the menu. */
 @media (max-width: 760px) {
   .mastInner { flex-wrap: nowrap; gap: 12px; padding-block: 10px; }
   .brandRow { gap: 12px; min-width: 0; }
   .burger { width: 40px; height: 40px; flex: 0 0 auto; }
   .logo { font-size: 21px; }
-  .nav, .lang, .nominate { display: none; }
+  .nav, .lang { display: none; }
   .tools { flex-wrap: nowrap; gap: 8px; }
+  /* Nominations are the main action, so a compact gold Nominate stays in the phone header. */
+  .nominate { padding: 8px 14px; font-size: 12px; background: var(--gold); border-color: var(--gold); color: var(--night); }
+  .nominate:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--night); }
   .search { width: 40px; height: 40px; }
 }
 @media (max-width: 340px) {
   .logo { font-size: 18px; }
+  .nominate { padding: 7px 11px; font-size: 11px; }
 }
 
 /* Geometric texture fading in at the foot of the menu. */

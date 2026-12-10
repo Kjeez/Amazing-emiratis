@@ -1,5 +1,5 @@
 .footer { margin-top: 120px; background: var(--night); color: var(--cream); overflow: hidden; }
-.inner { max-width: var(--max); margin: 0 auto; padding: 80px var(--gutter) 32px; }
+.inner { max-width: var(--max); margin: 0 auto; padding: 80px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px)); }
 .cols { display: flex; flex-wrap: wrap; gap: 48px; }
 .lead { flex: 2 1 300px; display: flex; flex-direction: column; gap: 18px; }
 .tagline { font-family: var(--serif); font-size: 28px; line-height: 1.2; max-width: 360px; }
@@ -17,7 +17,27 @@
 .thanks { margin: 0; font-size: 15px; line-height: 1.6; color: var(--gold-light); max-width: 380px; }
 
 .col { flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; }
-.colTitle { font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--gold-light); margin-bottom: 6px; }
+.colInner { display: flex; flex-direction: column; gap: 12px; }
+/* Wide screens: the title is a plain label (it is a button only so phones can open and close the list). */
+.colTitle { display: flex; align-items: center; justify-content: space-between; padding: 0; border: 0; background: none; text-align: left; cursor: default; pointer-events: none; font: 600 11px var(--sans); letter-spacing: .2em; color: var(--gold-light); margin-bottom: 6px; }
+.chev { display: none; transition: transform .3s var(--ease-out); }
+
+/* Phones: each column folds into one row that opens on tap. */
+@media (max-width: 640px) {
+  .cols { gap: 0; }
+  .lead { margin-bottom: 36px; }
+  .col { flex: 1 1 100%; gap: 0; border-top: 1px solid rgba(248, 246, 241, .1); }
+  .col:last-child { border-bottom: 1px solid rgba(248, 246, 241, .1); }
+  .colTitle { pointer-events: auto; cursor: pointer; width: 100%; min-height: 56px; margin: 0; color: var(--gold-light); }
+  .chev { display: block; }
+  .col[data-open='true'] .chev { transform: rotate(180deg); }
+  .colLinks { display: grid; grid-template-rows: 0fr; gap: 0; transition: grid-template-rows .35s var(--ease-out); }
+  .colInner { overflow: hidden; min-height: 0; gap: 14px; }
+  .colInner > :last-child { margin-bottom: 20px; }
+  .col[data-open='true'] .colLinks { grid-template-rows: 1fr; }
+  .col:not([data-open='true']) .colLinks { visibility: hidden; transition: grid-template-rows .35s var(--ease-out), visibility 0s .35s; }
+  .wordmark { margin-top: 56px; }
+}
 .link { font-size: 14px; color: rgba(248, 246, 241, .72); }
 .link:hover { color: var(--gold-light); }
 

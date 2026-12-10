@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "photos:blur": "node scripts/make-blur.mjs",
     "preview": "next build && next start -p 3100"
   },
   "engines": {

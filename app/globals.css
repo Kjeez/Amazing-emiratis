@@ -20,7 +20,8 @@
   --mono: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
 
   --max: 1440px;
-  --gutter: clamp(16px, 4vw, 56px);
+  /* Never narrower than the iPhone notch / rounded corners in landscape. */
+  --gutter: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 
   --ease-out: cubic-bezier(.2, .7, .2, 1);
   --ease-curtain: cubic-bezier(.7, 0, .2, 1);
@@ -198,6 +199,13 @@ img { max-width: 100%; }
   .btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(17, 22, 27, .45); }
 }
 .btn:not(:disabled):active { transform: translateY(0) scale(.98); box-shadow: none; }
+
+/* Touch screens: cards and buttons give a small, quick press so taps feel answered. */
+@media (hover: none) {
+  a:has(> .ph), a:has(> span > .ph), button, [role='button'] { transition: transform .18s var(--ease-out), opacity .18s ease; -webkit-tap-highlight-color: transparent; }
+  a:has(> .ph):active, a:has(> span > .ph):active { transform: scale(.985); opacity: .92; }
+  button:not(:disabled):active, [role='button']:active { transform: scale(.96); }
+}
 .btnGold { background: var(--gold); color: var(--night); }
 .btnGold:hover { background: var(--gold-light); color: var(--night); }
 .btnTeal { background: var(--teal); color: #fff; }

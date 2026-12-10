@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from '@/lib/content/site';
+import FooterColumn from './FooterColumn';
 import FooterSubscribe from './FooterSubscribe';
 import styles from './SiteFooter.module.css';
 
@@ -14,14 +15,7 @@ export default function SiteFooter() {
             <FooterSubscribe />
             <Link href="/newsletter" className={styles.more}>Choose your newsletters →</Link>
           </div>
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title} className={styles.col}>
-              <span className={styles.colTitle}>{col.title}</span>
-              {col.links.map((l) => (
-                <Link key={l.href} href={l.href} className={styles.link} lang={l.href === '/ar' ? 'ar' : undefined}>{l.label}</Link>
-              ))}
-            </div>
-          ))}
+          {FOOTER_COLUMNS.map((col) => <FooterColumn key={col.title} title={col.title} links={col.links} />)}
         </div>
         {/* Title logo: public/brand/title-logo.png, made transparent and compressed from public/images/logo/. */}
         <Image

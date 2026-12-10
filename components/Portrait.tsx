@@ -36,7 +36,7 @@ export default function Portrait({ name, nameAr, field, ratio = '3/4', photo, cl
   if (pic) {
     return (
       <span className={['ph', 'hasPhoto', 'portraitPhoto', className].filter(Boolean).join(' ')} style={{ aspectRatio: ratio, ...style }}>
-        <Image src={pic.src} alt={pic.alt} fill sizes={sizes} className="phImg" />
+        <Image src={pic.src} alt={pic.alt} fill sizes={sizes} className="phImg" placeholder={pic.blur ? 'blur' : 'empty'} blurDataURL={pic.blur} />
       </span>
     );
   }

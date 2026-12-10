@@ -175,8 +175,13 @@
 
 /* Keep the headline clear of the scroller on wide screens. */
 @media (min-width: 900px) { .inner { padding-right: calc(var(--gutter) + 240px); } }
+/* Phones: let the photo lead. Two-line summary, smaller buttons, and dots only (people swipe, so no arrows). */
 @media (max-width: 640px) {
-  .scroller { left: var(--gutter); right: auto; bottom: 20px; }
-  .inner { padding-bottom: 84px; }
-  .arrow { width: 38px; height: 38px; }
+  .scroller { left: var(--gutter); right: auto; bottom: 22px; }
+  .inner { padding-bottom: 52px; }
+  .arrow { display: none; }
+  .dek { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .subhead { font-size: 19px; margin-top: -4px; }
+  .links { gap: 8px; }
+  .cta { padding: 9px 15px; font-size: 12.5px; gap: 6px; }
 }

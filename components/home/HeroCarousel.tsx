@@ -92,7 +92,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       {slides.map((slide, i) => (
         <div key={slide.href} className={styles.media} data-state={i === active ? 'active' : i === prev ? 'prev' : undefined} aria-hidden="true">
           {slide.photo
-            ? <Image src={slide.photo.src} alt="" fill priority={i === 0} sizes="100vw" className={styles.img} style={slide.focus ? { objectPosition: slide.focus } : undefined} />
+            ? <Image src={slide.photo.src} alt="" fill priority={i === 0} sizes="100vw" className={styles.img} style={slide.focus ? { objectPosition: slide.focus } : undefined} placeholder={slide.photo.blur ? 'blur' : 'empty'} blurDataURL={slide.photo.blur} />
             : <span className={styles.stripes} />}
         </div>
       ))}
