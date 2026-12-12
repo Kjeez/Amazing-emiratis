@@ -1,8 +1,8 @@
 /* ------------------------------------------------------------ shared */
 
-.main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: 128px 0 0; }
-.sectionHead { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; margin-bottom: 48px; }
+.main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); /* Space between homepage sections. */ --sec-gap: clamp(64px, 5.5vw, 88px); }
+.section { padding: var(--sec-gap) 0 0; }
+.sectionHead { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; margin-bottom: 40px; }
 .h2 { margin: 0; font-family: var(--serif); font-size: clamp(40px, 5vw, 72px); font-weight: 400; letter-spacing: -.02em; }
 .h2Block { margin-bottom: 48px; }
 .em { color: var(--gold); }
@@ -30,7 +30,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin-top: 128px;
+  margin-top: var(--sec-gap);
   background: var(--night);
   color: var(--cream);
   padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px);
@@ -96,7 +96,7 @@
 
 /* ------------------------------------------------------------ Watch & Listen */
 
-.watch { margin-top: 128px; background: var(--night); color: var(--cream); padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 72px); }
+.watch { margin-top: var(--sec-gap); background: var(--night); color: var(--cream); padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 72px); }
 .watchHead { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; margin-bottom: 40px; }
 .watchTitle { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.5vw, 84px); line-height: .95; letter-spacing: -.02em; color: var(--cream); }
 .watchTitle em { color: var(--gold-light); }
@@ -115,7 +115,7 @@
 
 /* ------------------------------------------------------------ The Amazing 100 teaser */
 
-.list100 { margin-top: 128px; display: flex; flex-wrap: wrap; gap: 40px 72px; padding: clamp(32px, 5vw, 64px); background: #fff; border: 1px solid var(--line); }
+.list100 { margin-top: var(--sec-gap); display: flex; flex-wrap: wrap; gap: 40px 72px; padding: clamp(32px, 5vw, 64px); background: #fff; border: 1px solid var(--line); }
 .list100Head { flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .list100Title { margin: 0; font-weight: 400; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 16px; }
 .list100Bar { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.2; color: #fff; background: var(--night); padding: 0 .25em; align-self: center; }
@@ -138,7 +138,7 @@
 .railMain .spotGrid { flex: 1.25 1 340px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
 
 .rail {
-  margin-top: 128px;
+  margin-top: var(--sec-gap);
   position: sticky;
   top: calc(var(--mast-offset, 77px) + 24px);
   transition: top .45s var(--ease-out);
@@ -185,7 +185,7 @@
 
 @media (max-width: 1100px) {
   .withRail { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: static; margin-top: 96px; }
+  .rail { position: static; margin-top: var(--sec-gap); }
 }
 @media (max-width: 640px) {
   .collection { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); gap: 20px; }
@@ -210,4 +210,19 @@
   .watchList::-webkit-scrollbar { display: none; }
   .watchList > * { flex: 0 0 78%; scroll-snap-align: start; }
   .watchBody > [aria-hidden='true'] { margin-top: -14px; }
+  /* News: lighter box, a lead story with a wide photo, then larger thumbnails and clearer type. */
+  .rail { padding: 20px 18px 6px; }
+  .railTitle { font-size: 26px; }
+  .newsItem { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 0; }
+  .newsThumb { width: 96px; aspect-ratio: 4 / 3 !important; border-radius: 4px; overflow: hidden; }
+  .newsText { gap: 6px; }
+  .railDate { font-size: 10.5px; color: var(--gold); }
+  .railItemTitle { font-size: 17px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .newsItem[data-lead] { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 18px; }
+  .newsItem[data-lead] .newsThumb { width: 100%; aspect-ratio: 16 / 9 !important; }
+  .newsItem[data-lead] .railItemTitle { font-size: 22px; line-height: 1.22; }
+  /* Press releases: same type as News, with the summary kept to two lines. */
+  .pressItem { gap: 6px; padding: 16px 0; }
+  .pressItem .railItemTitle { font-size: 18px; -webkit-line-clamp: 2; }
+  .pressSummary { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }

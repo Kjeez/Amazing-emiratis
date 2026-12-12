@@ -178,10 +178,11 @@ export default function HomePage() {
               <Link href="/search" className={styles.railAll}>All stories →</Link>
             </div>
             <ul className={styles.railList}>
-              {news.map((s) => (
+              {news.map((s, i) => (
                 <li key={s.slug}>
-                  <Link href={href(s)} className={styles.newsItem}>
-                    <Placeholder label="" ratio="1/1" photo={storyPhoto(s.slug)} sizes="72px" className={styles.newsThumb} />
+                  {/* On phones the newest story leads with a wide photo; the rest keep a thumbnail. */}
+                  <Link href={href(s)} className={styles.newsItem} data-lead={i === 0 || undefined}>
+                    <Placeholder label="" ratio="1/1" photo={storyPhoto(s.slug)} sizes={i === 0 ? '(max-width: 640px) 92vw, 72px' : '(max-width: 640px) 110px, 72px'} className={styles.newsThumb} />
                     <span className={styles.newsText}>
                       <time dateTime={s.date} className={styles.railDate}>{shortDate(s.date)}</time>
                       <span className={styles.railItemTitle}>{s.title}</span>
