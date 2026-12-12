@@ -20,6 +20,8 @@
 .card { display: flex; flex-direction: column; gap: 10px; }
 .card:hover { color: var(--ink); }
 .spotGrid .cardPh { padding: 10px; font-size: 9px; background: repeating-linear-gradient(135deg, #e9e1d4 0 10px, #e2d8c7 10px 20px); }
+.cardText { display: flex; flex-direction: column; gap: 10px; }
+.cardQuote { display: none; }
 .cardCat { font-size: 10px; font-weight: 500; letter-spacing: .16em; color: var(--gold); margin-top: 6px; }
 .cardName { font-family: var(--serif); font-size: 22px; line-height: 1.15; }
 .cardRole { font-size: 13px; color: var(--muted); }
@@ -161,6 +163,8 @@
 .newsThumb { width: 64px; padding: 0; }
 .newsText { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .pressItem { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; }
+.pressList > .pressItem + .pressItem { border-top: 1px solid var(--line); }
+.pressDay, .pressRead { display: none; }
 .pressSummary { font-size: 13px; line-height: 1.5; color: var(--body); }
 
 /* ------------------------------------------------------------ Collections (People Beyond Borders / She Builds UAE / Young Turks) */
@@ -225,4 +229,80 @@
   .pressItem { gap: 6px; padding: 16px 0; }
   .pressItem .railItemTitle { font-size: 18px; -webkit-line-clamp: 2; }
   .pressSummary { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+/* ------------------------------------------------------------ Stories row (phones) */
+
+.bubbles { display: none; }
+@media (max-width: 640px) {
+  .bubbles {
+    display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none;
+    padding: 12px var(--gutter) 10px; scroll-padding-inline: var(--gutter);
+    background: var(--cream);
+  }
+  .bubbles::-webkit-scrollbar { display: none; }
+  .bubble { flex: 0 0 auto; width: 66px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); }
+  /* Gold ring with a thin cream gap, like an unseen story. */
+  .bubbleRing { width: 66px; height: 66px; padding: 2.5px; border-radius: 50%; background: conic-gradient(from 210deg, #8f6a2e, #e9cf8f, #b08a45, #f3dfa8, #8f6a2e); }
+  .bubbleImg { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--cream); background: var(--line); }
+  .bubbleImg img { object-fit: cover; object-position: 50% 22%; }
+  .bubbleName { max-width: 100%; font-size: 11.5px; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bubble:active .bubbleRing { transform: scale(.94); }
+  .bubbleRing { transition: transform .18s var(--ease-out); }
+}
+
+/* ------------------------------------------------------------ magazine-cover cards (phones) */
+
+@media (max-width: 640px) {
+  .collection > * { flex-basis: 74%; }
+  .collection .card { position: relative; display: block; border-radius: 6px; overflow: hidden; isolation: isolate; }
+  .collection .cardPh { aspect-ratio: 4 / 5 !important; }
+  .collection .cardText {
+    position: absolute; z-index: 2; inset: auto 0 0 0;
+    gap: 4px; padding: 72px 16px 16px;
+    background: linear-gradient(180deg, rgba(17, 22, 27, 0) 0%, rgba(17, 22, 27, .55) 38%, rgba(17, 22, 27, .92) 100%);
+    color: #fff;
+  }
+  .collection .cardCat {
+    align-self: flex-start; margin: 0 0 4px; padding: 4px 8px; border-radius: 3px;
+    background: var(--gold); color: var(--night); font-size: 9.5px; font-weight: 600; letter-spacing: .14em;
+  }
+  .collection .cardName { font-size: 23px; line-height: 1.1; color: #fff; }
+  .collection .cardRole { font-size: 12.5px; color: rgba(255, 255, 255, .78); }
+  /* She Builds UAE: the pull quote moves into the overlay, above the name. */
+  .collection .quote { display: none; }
+  .collection .cardQuote {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    margin-bottom: 10px; padding-top: 12px; max-width: 100%;
+    background: linear-gradient(var(--gold-light), var(--gold-light)) 0 0 / 28px 2px no-repeat;
+    font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.35; color: rgba(255, 255, 255, .92);
+  }
+  .collection .card:has(.cardQuote) .cardText { padding-top: 96px; }
+}
+
+/* ------------------------------------------------------------ Press releases as swipe cards (phones) */
+
+@media (max-width: 640px) {
+  .pressRail { background: none; border: 0; padding: 0; }
+  .pressRail .railHead { border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }
+  .pressList {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .pressList::-webkit-scrollbar { display: none; }
+  .pressList > .pressItem + .pressItem { border-top: 0; }
+  .pressList .pressItem {
+    flex: 0 0 78%; scroll-snap-align: start;
+    min-height: 228px; padding: 20px 18px 18px; gap: 10px; border-radius: 8px;
+    color: var(--cream);
+    background: linear-gradient(160deg, rgba(197, 160, 89, .16), rgba(17, 22, 27, 0) 55%), var(--night);
+    box-shadow: inset 0 0 0 1px rgba(197, 160, 89, .28);
+  }
+  .pressList .pressItem:hover .railItemTitle { color: var(--gold-light); }
+  .pressList .railDate, .pressList .pressSummary { display: none; }
+  .pressDay { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; margin-bottom: 6px; }
+  .pressDayNum { font-family: var(--serif); font-size: 42px; color: var(--gold-light); }
+  .pressDayMon { margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: rgba(248, 246, 241, .6); }
+  .pressList .railItemTitle { font-size: 19px; line-height: 1.28; color: var(--cream); -webkit-line-clamp: 3; }
+  .pressRead { display: block; margin-top: auto; font-size: 13px; font-weight: 600; color: var(--gold-light); }
 }

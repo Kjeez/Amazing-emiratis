@@ -37,6 +37,8 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const swipeX = useRef<number | null>(null);
+  // Phones show the hero as "stories" (CSS): progress bars on top, tap left/right, press and hold to pause.
+  const [held, setHeld] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,12 +56,20 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     setPrev(shown.current);
     shown.current = active;
   }, [active]);
-  const running = !focused && !reduced && count > 1;
+  const running = !focused && !reduced && !held && count > 1;
 
+  // Time left on the current slide, so pausing (hold on phones, keyboard focus) resumes where it stopped,
+  // in step with the story progress bar.
+  const remaining = useRef(INTERVAL_MS);
+  useEffect(() => { remaining.current = INTERVAL_MS; }, [active]);
   useEffect(() => {
     if (!running) return;
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % count), INTERVAL_MS);
-    return () => clearTimeout(t);
+    const started = Date.now();
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % count), remaining.current);
+    return () => {
+      clearTimeout(t);
+      remaining.current = Math.max(0, remaining.current - (Date.now() - started));
+    };
   }, [active, running, count]);
   const s = slides[active];
   if (!s) return null;
@@ -97,6 +107,40 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         </div>
       ))}
       <span className={styles.shade} aria-hidden="true" />
+
+      {count > 1 && (
+        <>
+          {/* Phones only (CSS): story progress bars, one per slide; the active one fills over the slide's time. */}
+          <div className={styles.bars} aria-hidden="true">
+            {slides.map((slide, i) => (
+              <span key={slide.href} className={styles.bar} data-state={i < active ? 'done' : i === active ? 'active' : undefined}>
+                {i === active && (
+                  <span
+                    key={active}
+                    className={styles.barFill}
+                    style={{ animationDuration: `${INTERVAL_MS}ms`, animationPlayState: running ? 'running' : 'paused' }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+          {/* Phones only (CSS): tap the left third for the previous story, the rest for the next; hold to pause. */}
+          {(['prev', 'next'] as const).map((side) => (
+            <button
+              key={side}
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              className={side === 'prev' ? styles.tapPrev : styles.tapNext}
+              onClick={() => go(active + (side === 'prev' ? -1 : 1))}
+              onPointerDown={() => setHeld(true)}
+              onPointerUp={() => setHeld(false)}
+              onPointerCancel={() => setHeld(false)}
+              onPointerLeave={() => setHeld(false)}
+            />
+          ))}
+        </>
+      )}
 
       {/* Re-keyed per slide so the eyebrow, headline words and dek replay their entrance. */}
       <div

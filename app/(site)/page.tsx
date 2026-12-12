@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import Countdown from '@/components/Countdown';
 import EmiratesSwitcher, { type SwitcherEmirate } from '@/components/home/EmiratesSwitcher';
@@ -15,7 +16,7 @@ import { EMIRATES } from '@/lib/content/emirates';
 import { MASTER_STORIES } from '@/lib/content/master';
 import { MEDIA } from '@/lib/content/media';
 import { collectionPeople, COLLECTIONS, getPerson, SPOTLIGHT, SPOTLIGHT_LEAD, type Collection, type Person } from '@/lib/content/people';
-import { blurFor, emiratePhoto, photo, storyPhoto } from '@/lib/content/photos';
+import { blurFor, emiratePhoto, personPhoto, photo, storyPhoto } from '@/lib/content/photos';
 import { getPressRelease, PRESS_RELEASES } from '@/lib/content/press';
 import { getStory, shortDate, storiesByDate, type Story } from '@/lib/content/stories';
 import styles from './page.module.css';
@@ -77,6 +78,38 @@ function masterSlides(): HeroSlide[] {
   });
 }
 
+/**
+ * Phones only: a sideways row of round portraits with a gold ring, like the "stories" row in social
+ * apps. The people come from the hero profile, the Spotlight and the three collections, in that order.
+ */
+function StoryBubbles() {
+  const slugs = ['hamdan-bin-mohammed', SPOTLIGHT_LEAD, ...SPOTLIGHT, ...COLLECTIONS.she.people, ...COLLECTIONS.young.people, ...COLLECTIONS.beyond.people];
+  const people = [...new Set(slugs)]
+    .map(getPerson)
+    .filter((p): p is Person => Boolean(p))
+    .map((p) => ({ p, pic: personPhoto(p.name) }))
+    .filter((x) => x.pic)
+    .slice(0, 14);
+  if (people.length < 4) return null;
+  const first = (name: string) => name.replace(/^(Sheikh|Sheikha|Dr\.?)\s+/i, '').split(' ')[0];
+  return (
+    <nav className={styles.bubbles} aria-label="Featured people" data-no-rv>
+      {people.map(({ p, pic }, i) => (
+        <Link key={p.slug} href={`/profiles/${p.slug}`} className={styles.bubble}>
+          <span className={styles.bubbleRing}>
+            <span className={styles.bubbleImg}>
+              <Image src={pic!.src} alt="" fill sizes="64px" priority={i < 5} placeholder={pic!.blur ? 'blur' : 'empty'} blurDataURL={pic!.blur} />
+            </span>
+          </span>
+          <span className={styles.bubbleName}>{first(p.name)}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
 /** The eight-pointed star from the logo, used as gold decoration on the Awards band. */
 function Sparkle({ className }: { className?: string }) {
   return (
@@ -110,9 +143,13 @@ function CollectionSection({ collection, id, quotes = false }: { collection: Col
             ) : (
               <Portrait name={p.name} nameAr={p.nameAr} field={p.category} ratio="3/4" className={styles.cardPh} />
             )}
-            <span className={styles.cardCat}>{(p.basedIn ?? p.category).toUpperCase()}</span>
-            <span className={styles.cardName}>{p.name}</span>
-            <span className={styles.cardRole}>{p.role}</span>
+            {/* On phones this block sits over the bottom of the photo, like a magazine cover. */}
+            <span className={styles.cardText}>
+              {quotes && p.quote && <span className={styles.cardQuote} aria-hidden="true">“{p.quote}”</span>}
+              <span className={styles.cardCat}>{(p.basedIn ?? p.category).toUpperCase()}</span>
+              <span className={styles.cardName}>{p.name}</span>
+              <span className={styles.cardRole}>{p.role}</span>
+            </span>
           </Link>
         ))}
       </Rail>
@@ -133,6 +170,9 @@ export default function HomePage() {
 
   return (
     <>
+      {/* Phones: Stories row of featured people above the hero */}
+      <StoryBubbles />
+
       {/* 1. Master Story */}
       <HeroCarousel slides={heroSlides} />
 
@@ -201,22 +241,29 @@ export default function HomePage() {
             <IssueCover />
           </div>
 
-          <aside className={styles.rail} aria-labelledby="press-title">
+          <aside className={`${styles.rail} ${styles.pressRail}`} aria-labelledby="press-title">
             <div className={styles.railHead}>
               <h2 id="press-title" className={styles.railTitle}><span className={styles.railDot} aria-hidden="true" />Press releases</h2>
               <Link href="/press" className={styles.railAll}>All releases →</Link>
             </div>
-            <ul className={styles.railList}>
-              {press.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/press/${p.slug}`} className={styles.pressItem}>
+            {/* Desktop: a list. Phones: a sideways rail of dark cards with a large gold date (CSS). */}
+            <Rail className={styles.pressList}>
+              {press.map((p) => {
+                const [, m, d] = p.date.split('-');
+                return (
+                  <Link key={p.slug} href={`/press/${p.slug}`} className={styles.pressItem}>
+                    <span className={styles.pressDay} aria-hidden="true">
+                      <span className={styles.pressDayNum}>{Number(d)}</span>
+                      <span className={styles.pressDayMon}>{MONTHS[Number(m) - 1]}</span>
+                    </span>
                     <time dateTime={p.date} className={styles.railDate}>{shortDate(p.date)}</time>
                     <span className={styles.railItemTitle}>{p.title}</span>
                     <span className={styles.pressSummary}>{p.summary}</span>
+                    <span className={styles.pressRead} aria-hidden="true">Read →</span>
                   </Link>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </Rail>
           </aside>
         </div>
 

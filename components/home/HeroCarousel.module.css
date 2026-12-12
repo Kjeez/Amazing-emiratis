@@ -185,3 +185,32 @@
   .links { gap: 8px; }
   .cta { padding: 9px 15px; font-size: 12.5px; gap: 6px; }
 }
+
+/* ---------------------------------------------------------------- stories (phones) */
+
+.bars, .tapPrev, .tapNext { display: none; }
+
+@media (max-width: 640px) {
+  /* The hero fills the rest of the first screen, under the header and the Stories row. */
+  .hero { min-height: max(460px, calc(100svh - var(--mast-h, 61px) - 104px)); }
+
+  .bars { position: absolute; z-index: 5; top: 12px; left: var(--gutter); right: var(--gutter); display: flex; gap: 4px; }
+  .bar { position: relative; flex: 1 1 0; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .32); }
+  .bar[data-state='done'] { background: rgba(255, 255, 255, .92); }
+  .barFill { position: absolute; inset: 0; background: #fff; transform-origin: left; animation: barFill linear both; }
+  @keyframes barFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Tap zones sit over the photo, under the text and buttons. */
+  .tapPrev, .tapNext { display: block; position: absolute; z-index: 3; top: 0; bottom: 0; padding: 0; border: 0; background: transparent; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+  .tapPrev { left: 0; width: 32%; }
+  .tapNext { right: 0; width: 68%; }
+  /* Taps on the empty part of the text block fall through to the tap zones. */
+  .inner { pointer-events: none; padding-bottom: 32px; }
+  .inner a { pointer-events: auto; }
+
+  /* Bars replace the dots; the dot buttons stay for screen readers. */
+  .scroller { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .barFill { animation: none; transform: none; }
+}

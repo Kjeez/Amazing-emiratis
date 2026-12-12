@@ -17,13 +17,13 @@ export default function SiteFooter() {
           </div>
           {FOOTER_COLUMNS.map((col) => <FooterColumn key={col.title} title={col.title} links={col.links} />)}
         </div>
-        {/* Title logo: public/brand/title-logo.png, made transparent and compressed from public/images/logo/. */}
+        {/* The gold brush-script wordmark (public/brand/wordmark.png), same as the masthead logo. */}
         <Image
-          src="/brand/title-logo.png"
-          alt="Amazing Emiratis — The people. The stories. The Emirates."
-          width={1400}
-          height={326}
-          sizes="(max-width: 1240px) 92vw, 1140px"
+          src="/brand/wordmark.png"
+          alt="Amazing Emiratis"
+          width={1200}
+          height={589}
+          sizes="(max-width: 640px) 64vw, 420px"
           className={styles.wordmark}
         />
         <div className={styles.bottom}>
