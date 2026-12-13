@@ -1,11 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ARCHIVE_LINKS, NAV, SOCIALS } from '@/lib/content/site';
-import type { MegaPanel } from '@/lib/mega-menu';
+import { NAV, SOCIALS } from '@/lib/content/site';
 import SocialIcon from './SocialIcon';
 import Logo from './Logo';
 import styles from './SiteHeader.module.css';
@@ -18,7 +16,7 @@ function hijriToday() {
   }
 }
 
-export default function SiteHeader({ mega = {} }: { mega?: Record<string, MegaPanel> }) {
+export default function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === '/';
   const [open, setOpen] = useState(false);
@@ -95,30 +93,21 @@ export default function SiteHeader({ mega = {} }: { mega?: Record<string, MegaPa
             <button className={styles.close} onClick={() => setOpen(false)} aria-label="Close menu">✕</button>
           </div>
           <nav className={styles.menuNav}>
-            {NAV.map((n, i) => (
-              <Link key={n.href} href={n.href} className={styles.menuItem} style={{ '--i': i } as CSSProperties} aria-current={isActive(n.href) ? 'page' : undefined}>
-                <span className={styles.menuNum}>{String(i + 1).padStart(2, '0')}</span>
+            {[{ label: 'Home', href: '/' }, ...NAV].map((n, i) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={styles.menuItem}
+                data-boxed={n.href === '/amazing-100' || undefined}
+                style={{ '--i': i } as CSSProperties}
+                aria-current={(n.href === '/' ? isHome : isActive(n.href)) ? 'page' : undefined}
+              >
                 <span className={styles.menuLabel}>{n.label}</span>
-                {/* A small photo from the section's latest story, where there is one. */}
-                {mega[n.href]?.cards[0]?.img && (
-                  <span className={styles.menuThumb} aria-hidden="true">
-                    {mega[n.href].cards[0].img!.startsWith('/')
-                      ? <Image src={mega[n.href].cards[0].img!} alt="" fill sizes="48px" />
-                      : <img src={mega[n.href].cards[0].img} alt="" loading="lazy" />}
-                  </span>
-                )}
               </Link>
             ))}
           </nav>
-          <div className={styles.menuArchive}>
-            <span className={styles.menuEyebrow}>THE ARCHIVE</span>
-            {ARCHIVE_LINKS.map((l, i) => (
-              <Link key={l.href} href={l.href} className={styles.menuLink} style={{ '--i': NAV.length + i } as CSSProperties} lang={l.href === '/ar' ? 'ar' : undefined}>{l.label}</Link>
-            ))}
-          </div>
           <div className={styles.menuBottom}>
-            {!isHome && <Link href="/" className={styles.menuLink}>← Back to homepage</Link>}
-            <Link href="/nominate" className="btn btnGold">Nominate for Awards 2026</Link>
+            <Link href="/nominate" className="btn btnGold">Nominate now</Link>
             <div className={styles.socials}>
               {SOCIALS.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={styles.menuSocial}>{s.label}</a>
@@ -143,39 +132,12 @@ export default function SiteHeader({ mega = {} }: { mega?: Record<string, MegaPa
             <Link href="/" className={styles.logo} aria-label="Amazing Emiratis, home"><Logo /></Link>
           </div>
           <nav className={styles.nav} aria-label="Sections">
-            {NAV.map((n) => {
-              const panel = mega[n.href];
-              const link = <Link href={n.href} className={styles.navLink} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</Link>;
-              if (!panel) return <span key={n.href} className={styles.navItem}>{link}</span>;
-              return (
-                <span key={n.href} className={styles.navItem} data-mega>
-                  {link}
-                  {/* Opens on hover or keyboard focus (CSS :hover / :focus-within). */}
-                  <span className={styles.mega}>
-                    <span className={styles.megaInner}>
-                      <span className={styles.megaCol}>
-                        <span className={styles.megaTitle}>{panel.label}</span>
-                        <span className={styles.megaLinks}>
-                          {panel.links.map((l) => <Link key={l.label} href={l.href} className={styles.megaLink}>{l.label}</Link>)}
-                        </span>
-                        <Link href={panel.href} className={styles.megaAll}>All {panel.label} →</Link>
-                      </span>
-                      {panel.cards.map((c) => (
-                        <Link key={c.href} href={c.href} className={styles.megaCard}>
-                          <span className={styles.megaImg}>
-                            {c.img?.startsWith('/')
-                              ? <Image src={c.img} alt="" fill sizes="240px" />
-                              : c.img ? <img src={c.img} alt="" loading="lazy" /> : null}
-                          </span>
-                          <span className={styles.megaKicker}>{c.kicker}</span>
-                          <span className={styles.megaCardTitle}>{c.title}</span>
-                        </Link>
-                      ))}
-                    </span>
-                  </span>
-                </span>
-              );
-            })}
+            {/* Plain links, no dropdowns (client request). */}
+            {NAV.map((n) => (
+              <span key={n.href} className={styles.navItem}>
+                <Link href={n.href} className={styles.navLink} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</Link>
+              </span>
+            ))}
             <span className={styles.socialBar}>
               {SOCIALS.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={styles.socialIcon} aria-label={s.label}>

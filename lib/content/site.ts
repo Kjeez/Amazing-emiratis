@@ -1,15 +1,16 @@
 export type NavLink = { label: string; href: string };
 
 /** The category bar, in order. Culture, Events and Awards live in the side menu and footer. */
+// Order set by the client (Dec 2026): sections first, Amazing 100 last (shown boxed in the side menu).
 export const NAV: NavLink[] = [
-  { label: 'Lifestyle', href: '/category/lifestyle' },
   { label: 'Business', href: '/category/business' },
   { label: 'Technology', href: '/category/tech' },
+  { label: 'Lifestyle', href: '/category/lifestyle' },
   { label: 'Real Estate', href: '/category/real-estate' },
-  { label: 'Videos', href: '/watch' },
-  { label: 'Amazing 100', href: '/amazing-100' },
   { label: 'Events', href: '/events' },
+  { label: 'Videos', href: '/watch' },
   { label: 'The Leader’s Pen', href: '/category/leaders-pen' },
+  { label: 'Amazing 100', href: '/amazing-100' },
 ];
 
 export const ARCHIVE_LINKS: NavLink[] = [

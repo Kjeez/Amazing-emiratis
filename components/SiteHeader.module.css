@@ -246,3 +246,11 @@
   .socialBar { padding-left: 14px; }
   .socialIcon { width: 26px; height: 26px; }
 }
+
+/* Amazing 100 sits boxed at the end of the side menu, as the client drew it. */
+.menuItem[data-boxed] {
+  align-self: flex-start; margin-top: 14px; padding: 8px 16px;
+  border: 1px solid var(--gold-light); border-radius: 4px; color: var(--gold-light);
+}
+.menuItem[data-boxed]:hover { background: rgba(197, 160, 89, .1); }
+.menuItem[data-boxed]:hover .menuLabel { transform: none; }

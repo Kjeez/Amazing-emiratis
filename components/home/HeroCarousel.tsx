@@ -185,25 +185,33 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {count > 1 && (
+        // An editorial index of the stories: number, short title and a thin gold line that fills
+        // over the slide's time. Phones hide it (CSS) and use the story bars instead.
         <div className={styles.scroller}>
-          <button type="button" className={styles.arrow} onClick={() => go(active - 1)} aria-label="Previous story">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
-          <div className={styles.dots} role="group" aria-label="Choose a story">
+          <span className={styles.counter} aria-hidden="true">
+            <span className={styles.counterNow}>{String(active + 1).padStart(2, '0')}</span>
+            <span className={styles.counterAll}>/ {String(count).padStart(2, '0')}</span>
+          </span>
+          <div className={styles.index} role="group" aria-label="Choose a story">
             {slides.map((slide, i) => (
               <button
                 key={slide.href}
                 type="button"
-                className={styles.dot}
+                className={styles.idx}
                 aria-current={i === active ? 'true' : undefined}
                 aria-label={`Story ${i + 1} of ${count}: ${slide.title}`}
                 onClick={() => go(i)}
-              />
+              >
+                <span className={styles.idxNum} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className={styles.idxTitle} aria-hidden="true">{slide.title}</span>
+                <span className={styles.idxLine} aria-hidden="true">
+                  {i === active && (
+                    <span key={active} className={styles.idxFill} style={{ animationDuration: `${INTERVAL_MS}ms`, animationPlayState: running ? 'running' : 'paused' }} />
+                  )}
+                </span>
+              </button>
             ))}
           </div>
-          <button type="button" className={styles.arrow} onClick={() => go(active + 1)} aria-label="Next story">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
         </div>
       )}
     </section>

@@ -4,13 +4,11 @@ import Link from 'next/link';
 import Countdown from '@/components/Countdown';
 import EmiratesSwitcher, { type SwitcherEmirate } from '@/components/home/EmiratesSwitcher';
 import HeroCarousel, { type HeroSlide } from '@/components/home/HeroCarousel';
-import IssueCover from '@/components/home/IssueCover';
 import Rail from '@/components/home/Rail';
 import MediaCard from '@/components/media/MediaCard';
 import VideoEmbed from '@/components/media/VideoEmbed';
 import Placeholder from '@/components/Placeholder';
 import Portrait from '@/components/Portrait';
-import { AMAZING_100, amazing100 } from '@/lib/content/amazing-100';
 import { getCategory } from '@/lib/content/categories';
 import { EMIRATES } from '@/lib/content/emirates';
 import { MASTER_STORIES } from '@/lib/content/master';
@@ -64,9 +62,7 @@ function masterSlides(): HeroSlide[] {
     const person = getPerson(m.person);
     if (!person) return [];
     const st = m.story ? getStory(m.story) : undefined;
-    const video = m.media ? MEDIA.find((x) => x.slug === m.media) : undefined;
     const links: NonNullable<HeroSlide['links']> = [{ label: 'Read the profile', href: `/profiles/${person.slug}`, kind: 'primary' }];
-    if (video) links.push({ label: 'Watch the video', href: `/watch/${video.slug}`, kind: 'video' });
     return [{
       ...text,
       href: st ? href(st) : `/profiles/${person.slug}`,
@@ -163,7 +159,6 @@ export default function HomePage() {
   const spotlight = SPOTLIGHT.map(getPerson).filter((p): p is Person => Boolean(p));
   const news = storiesByDate().slice(0, 6);
   const press = PRESS_RELEASES.slice(0, 4);
-  const list = amazing100();
   const emirates: SwitcherEmirate[] = EMIRATES.map((e) => ({ slug: e.slug, name: e.name, ar: e.ar, landmark: e.landmark, short: e.short, count: e.count, photo: emiratePhoto(e.slug) }));
   const featuredVideo = MEDIA.find((m) => m.kind === 'video' && m.youtubeId);
   const moreMedia = MEDIA.filter((m) => m !== featuredVideo).slice(0, 3);
@@ -189,16 +184,17 @@ export default function HomePage() {
                 {lead && (
                   <Link href={`/profiles/${lead.slug}`} className={styles.lead}>
                     <Portrait name={lead.name} nameAr={lead.nameAr} field={lead.category} ratio="4/5" size="lg" className={styles.leadPh} />
-                    <span className="eyebrow">{lead.category.toUpperCase()}</span>
-                    <span className={styles.leadName}>{lead.name}</span>
-                    <span className={styles.leadBio}>{lead.short}</span>
+                    {/* Name and summary sit over the bottom of the photo. */}
+                    <span className={styles.leadText}>
+                      <span className={styles.leadName}>{lead.name}</span>
+                      <span className={styles.leadBio}>{lead.short}</span>
+                    </span>
                   </Link>
                 )}
                 <div className={styles.spotGrid}>
                   {spotlight.map((p) => (
                     <Link key={p.slug} href={`/profiles/${p.slug}`} className={styles.card}>
                       <Portrait name={p.name} nameAr={p.nameAr} field={p.category} ratio="3/4" className={styles.cardPh} />
-                      <span className={styles.cardCat}>{p.category.toUpperCase()}</span>
                       <span className={styles.cardName}>{p.name}</span>
                       <span className={styles.cardRole}>{p.role}</span>
                     </Link>
@@ -222,7 +218,7 @@ export default function HomePage() {
                 <li key={s.slug}>
                   {/* On phones the newest story leads with a wide photo; the rest keep a thumbnail. */}
                   <Link href={href(s)} className={styles.newsItem} data-lead={i === 0 || undefined}>
-                    <Placeholder label="" ratio="1/1" photo={storyPhoto(s.slug)} sizes={i === 0 ? '(max-width: 640px) 92vw, 72px' : '(max-width: 640px) 110px, 72px'} className={styles.newsThumb} />
+                    <Placeholder label="" ratio="1/1" photo={storyPhoto(s.slug)} sizes={i === 0 ? '(max-width: 640px) 92vw, 320px' : '(max-width: 640px) 110px, 120px'} className={styles.newsThumb} />
                     <span className={styles.newsText}>
                       <time dateTime={s.date} className={styles.railDate}>{shortDate(s.date)}</time>
                       <span className={styles.railItemTitle}>{s.title}</span>
@@ -234,11 +230,10 @@ export default function HomePage() {
           </aside>
         </div>
 
-        {/* Young Turks and In this issue, with Press Releases alongside */}
+        {/* Young Turks, with Press Releases alongside */}
         <div className={styles.withRail}>
           <div className={styles.railMain}>
             <CollectionSection collection={COLLECTIONS.young} id="young-title" />
-            <IssueCover />
           </div>
 
           <aside className={`${styles.rail} ${styles.pressRail}`} aria-labelledby="press-title">
@@ -267,40 +262,11 @@ export default function HomePage() {
           </aside>
         </div>
 
-        {/* 6. The Amazing 100 */}
-        <section className={styles.list100} aria-labelledby="list100-title">
-          <div className={styles.list100Head}>
-            <span className="eyebrow">THE LIST · {AMAZING_100.year}</span>
-            <h2 id="list100-title" className={styles.list100Title}>
-              <span className={styles.list100Bar}>The Amazing</span> <span className={styles.list100Big}>100</span>
-            </h2>
-            <p className={styles.list100Text}>Emiratis shaping the country, named through the year. {list.length} of {AMAZING_100.size} named so far.</p>
-            <Link href="/amazing-100" className="btn btnDark">See the list →</Link>
-          </div>
-          <ol className={styles.list100Names}>
-            {list.slice(0, 8).map((p, i) => (
-              <li key={p.slug}>
-                <Link href={`/profiles/${p.slug}`} className={styles.list100Item}>
-                  <span className={styles.list100N}>{String(i + 1).padStart(3, '0')}</span>
-                  <span className={styles.list100Name}>{p.name}</span>
-                  <span className={styles.list100Role}>{p.role}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* 7. Emirates */}
-        <section className={styles.section} aria-labelledby="emirates-title">
-          <h2 id="emirates-title" className={`${styles.h2} ${styles.h2Block}`}>Seven <em className={styles.em}>Emirates</em></h2>
-          <EmiratesSwitcher emirates={emirates} />
-        </section>
-
-        {/* 8. Videos */}
+        {/* Videos, right after Young Turks (client request) */}
         <section className={`${styles.watch} onDark`} aria-labelledby="watch-title">
           <div className={styles.watchHead}>
-            <h2 id="watch-title" className={styles.watchTitle}>Videos <em>&amp;</em> Podcasts</h2>
-            <Link href="/watch" className={styles.watchAll}>All videos and podcasts →</Link>
+            <h2 id="watch-title" className={styles.watchTitle}>Videos</h2>
+            <Link href="/watch" className={styles.watchAll}>All videos →</Link>
           </div>
           <div className={styles.watchBody}>
             {featuredVideo?.youtubeId && (
@@ -316,14 +282,20 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* 7. Emirates */}
+        <section className={styles.section} aria-labelledby="emirates-title">
+          <h2 id="emirates-title" className={`${styles.h2} ${styles.h2Block}`}>Seven <em className={styles.em}>Emirates</em></h2>
+          <EmiratesSwitcher emirates={emirates} />
+        </section>
+
         {/* 9. Awards & nomination */}
         <section className={styles.awards} aria-labelledby="awards-title">
           <Sparkle className={styles.sparkleBig} />
           <Sparkle className={styles.sparkleSmall} />
           <div className={styles.awardsMain}>
             <span className={styles.awardsEyebrow}>AWARDS &amp; NOMINATIONS</span>
-            <h2 id="awards-title" className={styles.awardsTitle}>Awards <em className={styles.awardsEm}>2026</em></h2>
-            <p className={styles.awardsText}>Fourteen categories. All seven Emirates. Tell us who is shaping the nation.</p>
+            <h2 id="awards-title" className={styles.awardsTitle}>Amazing 100 Awards <em className={styles.awardsEm}>2027</em></h2>
+            <p className={styles.awardsText}>All seven Emirates. Tell us who is shaping the nation.</p>
             <Link href="/nominate" className={styles.awardsBtn}>Submit a nomination</Link>
           </div>
           <div className={styles.awardsSide}>

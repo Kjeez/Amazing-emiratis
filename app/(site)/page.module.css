@@ -10,8 +10,19 @@
 /* ------------------------------------------------------------ 03 Spotlight */
 
 .spotlight { display: flex; flex-wrap: wrap; gap: 40px; }
-.lead { flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px; }
+.lead { flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px; position: relative; align-self: flex-start; border-radius: 4px; overflow: hidden; isolation: isolate; }
 .lead:hover { color: var(--ink); }
+/* Spotlight lead: name and summary over a dark fade at the bottom of the photo. */
+.leadText {
+  position: absolute; z-index: 2; inset: auto 0 0 0;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 120px clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 30px);
+  background: linear-gradient(180deg, rgba(17, 22, 27, 0) 0%, rgba(17, 22, 27, .6) 40%, rgba(17, 22, 27, .92) 100%);
+  color: #fff;
+}
+.leadText .leadName { color: #fff; }
+.leadText .leadBio { color: rgba(255, 255, 255, .82); font-size: 15px; line-height: 1.55; }
+.lead:hover .leadName { color: var(--gold-light); }
 .spotlight .leadPh { padding: 14px; }
 .leadName { font-family: var(--serif); font-size: clamp(30px, 3vw, 44px); line-height: 1.05; letter-spacing: -.01em; }
 .leadBio { font-size: 16px; line-height: 1.6; color: var(--body); max-width: 480px; text-wrap: pretty; }
@@ -44,7 +55,7 @@
 }
 .awardsMain { flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px; }
 .awardsEyebrow { font-size: 12px; letter-spacing: .2em; color: var(--gold-light); }
-.awardsTitle { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 7vw, 120px); line-height: .92; letter-spacing: -.02em; color: var(--cream); }
+.awardsTitle { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.2vw, 92px); line-height: .92; letter-spacing: -.02em; color: var(--cream); }
 .awardsEm {
   background: linear-gradient(100deg, #8f6a2e 0%, #e9cf8f 45%, #b08a45 70%, #e9cf8f 100%);
   -webkit-background-clip: text;
@@ -133,7 +144,7 @@
 
 /* ------------------------------------------------------------ Sections with a side column (News / Press releases) */
 
-.withRail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 64px; align-items: start; }
+.withRail { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0 56px; align-items: start; }
 .railMain { min-width: 0; }
 /* Within the narrower main column: the lead portrait and card grid sit side by side. */
 .railMain .lead { flex: 1 1 300px; }
@@ -207,7 +218,7 @@
   .sectionHead > .h2 { flex: 1 1 auto; min-width: 0; }
   .sectionHead > a { flex: 0 0 auto; font-size: 13px; white-space: nowrap; margin-bottom: 6px; }
   /* Spotlight lead: a square crop so the name and text come into view sooner. */
-  .spotlight .leadPh { aspect-ratio: 1 / 1 !important; }
+  .spotlight .leadPh { aspect-ratio: 4 / 5 !important; }
   /* Videos: the list becomes a sideways rail like the people rails. */
   .watchBody { gap: 32px; }
   .watchList { flex: 1 1 100%; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 18px; margin-inline: calc(-1 * clamp(24px, 5vw, 72px)); padding-inline: clamp(24px, 5vw, 72px); scroll-padding-inline: clamp(24px, 5vw, 72px); }
@@ -305,4 +316,64 @@
   .pressDayMon { margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: rgba(248, 246, 241, .6); }
   .pressList .railItemTitle { font-size: 19px; line-height: 1.28; color: var(--cream); -webkit-line-clamp: 3; }
   .pressRead { display: block; margin-top: auto; font-size: 13px; font-weight: 600; color: var(--gold-light); }
+}
+
+/* ------------------------------------------------------------ News & Press rails on the site theme */
+
+/* Dark charcoal panels with a gold hairline frame, like the Awards band. */
+.rail {
+  position: relative;
+  background: radial-gradient(120% 60% at 100% 0%, rgba(197, 160, 89, .14), rgba(17, 22, 27, 0) 60%), var(--night);
+  border: 0;
+  color: var(--cream);
+  padding: 30px 26px 12px;
+}
+.rail::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(197, 160, 89, .32); pointer-events: none; }
+.rail .railHead { border-bottom-color: rgba(197, 160, 89, .55); }
+.rail .railTitle { color: var(--cream); }
+.rail .railAll { color: var(--gold-light); }
+.rail .railAll:hover { color: #fff; }
+.rail .railList > li + li { border-top-color: rgba(248, 246, 241, .1); }
+.rail .railDate { color: var(--gold-light); }
+.rail .railItemTitle { color: var(--cream); }
+.rail .newsItem:hover .railItemTitle, .rail .pressItem:hover .railItemTitle { color: var(--gold-light); }
+.rail .pressSummary { color: rgba(248, 246, 241, .66); }
+
+@media (min-width: 641px) {
+  /* Taller now, so it scrolls with the page rather than sticking. */
+  .rail { position: relative; top: auto; }
+
+  /* News: the newest story leads with a wide photo; the rest get bigger 4:3 photos. */
+  .newsItem { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; }
+  .newsThumb { width: 112px; aspect-ratio: 4 / 3 !important; border-radius: 3px; overflow: hidden; }
+  .newsText { gap: 7px; }
+  .railItemTitle { font-size: 16.5px; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .newsItem[data-lead] { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; }
+  .newsItem[data-lead] .newsThumb { width: 100%; aspect-ratio: 16 / 10 !important; }
+  .newsItem[data-lead] .railItemTitle { font-size: 22px; line-height: 1.22; }
+  .newsThumb img { transition: transform .6s var(--ease-out); }
+  .newsItem:hover .newsThumb img { transform: scale(1.05); }
+
+  /* Press releases: a big gold date beside each headline. */
+  .pressList .pressItem { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-items: start; padding: 18px 0; }
+  .pressList > .pressItem + .pressItem { border-top: 1px solid rgba(248, 246, 241, .1); }
+  .pressList .pressDay { display: flex; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; line-height: 1; padding-top: 2px; }
+  .pressList .pressDayNum { font-family: var(--serif); font-size: 36px; color: var(--gold-light); }
+  .pressList .pressDayMon { margin-top: 6px; font-size: 10px; font-weight: 600; letter-spacing: .2em; color: rgba(248, 246, 241, .55); }
+  .pressList .railDate { display: none; }
+  .pressList .pressSummary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 640px) {
+  .rail { padding: 24px 20px 8px; }
+  .rail::before { inset: 6px; }
+  /* Press releases stay as swipe cards straight on the page. */
+  .pressRail { background: none; padding: 0; color: var(--ink); }
+  .pressRail::before { display: none; }
+  .pressRail .railTitle { color: var(--ink); }
+  .pressRail .railAll { color: var(--ink); }
+}
+@media (max-width: 640px) {
+  .leadText { padding: 80px 18px 18px; gap: 6px; }
+  .leadText .leadName { font-size: 28px; }
+  .leadText .leadBio { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
