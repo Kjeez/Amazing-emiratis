@@ -377,3 +377,23 @@
   .leadText .leadName { font-size: 28px; }
   .leadText .leadBio { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* Wide screens: the News and Press panels follow the page while the people sections scroll past,
+   so the right column never sits empty. A panel taller than the screen scrolls inside itself. */
+@media (min-width: 1101px) {
+  .rail {
+    position: sticky;
+    top: calc(var(--mast-offset, 77px) + 24px);
+    max-height: calc(100vh - var(--mast-offset, 77px) - 36px);
+    padding-top: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(197, 160, 89, .45) transparent;
+    /* The gold frame as an inset shadow, so it stays put when the panel scrolls. */
+    box-shadow: inset 0 0 0 8px var(--night), inset 0 0 0 9px rgba(197, 160, 89, .32);
+  }
+  .rail::before { display: none; }
+  .newsItem[data-lead] .newsThumb { aspect-ratio: 16 / 9 !important; }
+  .newsItem { padding: 16px 0; }
+}

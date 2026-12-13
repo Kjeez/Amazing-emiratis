@@ -314,7 +314,7 @@ export const COLLECTIONS: Record<'beyond' | 'she' | 'young', Collection> = {
   young: {
     slug: 'young-turks',
     title: 'Young',
-    titleEm: 'Turks',
+    titleEm: 'turks',
     intro: 'Founders who started their companies in their twenties, from games and electric bikes to reforestation and farm-to-table food.',
     cta: 'Know a young founder who belongs here? Put them forward. The editors review every application.',
     people: ['humaid-al-falahi', 'latifa-al-mazrouei', 'sultan-al-ketbi', 'khalifa-al-blooshi', 'mahra-al-ameri', 'noor-al-hammadi'],

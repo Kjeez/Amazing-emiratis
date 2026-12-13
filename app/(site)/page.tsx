@@ -157,7 +157,7 @@ export default function HomePage() {
   const heroSlides = masterSlides();
   const lead = getPerson(SPOTLIGHT_LEAD);
   const spotlight = SPOTLIGHT.map(getPerson).filter((p): p is Person => Boolean(p));
-  const news = storiesByDate().slice(0, 6);
+  const news = storiesByDate().slice(0, 5);
   const press = PRESS_RELEASES.slice(0, 4);
   const emirates: SwitcherEmirate[] = EMIRATES.map((e) => ({ slug: e.slug, name: e.name, ar: e.ar, landmark: e.landmark, short: e.short, count: e.count, photo: emiratePhoto(e.slug) }));
   const featuredVideo = MEDIA.find((m) => m.kind === 'video' && m.youtubeId);
