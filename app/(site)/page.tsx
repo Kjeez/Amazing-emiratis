@@ -299,7 +299,7 @@ export default function HomePage() {
             <Link href="/nominate" className={styles.awardsBtn}>Submit a nomination</Link>
           </div>
           <div className={styles.awardsSide}>
-            <span className={styles.awardsCloses}>CLOSES 15 DECEMBER 2026</span>
+            <span className={styles.awardsCloses}>CLOSES 1 JANUARY 2027</span>
             <Countdown className={styles.countdown} unitClassName={styles.unit} valueClassName={styles.unitValue} labelClassName={styles.unitLabel} />
           </div>
         </section>

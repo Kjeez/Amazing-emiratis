@@ -37,7 +37,7 @@ export default function AwardsPage() {
             </div>
           </div>
           <div className={styles.heroCountdown}>
-            <span className={styles.closeLabel}>NOMINATIONS CLOSE 15 DECEMBER 2026</span>
+            <span className={styles.closeLabel}>NOMINATIONS CLOSE 1 JANUARY 2027</span>
             <Countdown className={styles.countdown} unitClassName={styles.unit} valueClassName={styles.unitValue} labelClassName={styles.unitLabel} />
           </div>
         </div>

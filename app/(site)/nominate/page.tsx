@@ -26,7 +26,7 @@ export default async function NominatePage({ searchParams }: { searchParams: Pro
         <section className={styles.closed} role="status">
           <span className={styles.kicker}>AWARDS 2026 · NOMINATION</span>
           <h1 className={styles.closedTitle}>Nominations are <em>closed</em>.</h1>
-          <p className={styles.closedText}>Nominations for Awards 2026 closed on 15 December 2026. The shortlist is announced on 20 January 2027.</p>
+          <p className={styles.closedText}>Nominations for Awards 2026 closed on 1 January 2027. The shortlist is announced on 20 January 2027.</p>
           <Link href="/awards" className={styles.closedLink}>Back to Awards 2026</Link>
         </section>
       ) : (

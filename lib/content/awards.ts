@@ -1,5 +1,5 @@
 /** Nominations close at 23:59 Gulf Standard Time. */
-export const NOMINATION_DEADLINE = '2026-12-15T23:59:00+04:00';
+export const NOMINATION_DEADLINE = '2027-01-01T23:59:00+04:00';
 
 export const AWARD_CATEGORIES: [name: string, description: string][] = [
   ['Business', 'Leaders building enterprises that shape the economy.'],
@@ -28,7 +28,7 @@ export const AWARDS_TIMELINE: { date: string; title: string; body: string; now?:
 ];
 
 export const AWARDS_FAQ: [q: string, a: string][] = [
-  ['Who can be nominated?', 'Any Emirati citizen, living in the UAE or abroad, whose work has had a clear and lasting impact. Nominees in Young Achiever must be 30 or under on 15 December 2026.'],
+  ['Who can be nominated?', 'Any Emirati citizen, living in the UAE or abroad, whose work has had a clear and lasting impact. Nominees in Young Achiever must be 30 or under on 1 January 2027.'],
   ['Can I nominate myself?', 'Yes. Self-nominations are reviewed in exactly the same way as any other.'],
   ['How many people can I nominate?', 'Up to three nominations per person, in different categories.'],
   ['How are winners chosen?', 'The editorial team verifies each nomination and prepares a shortlist. An independent jury then selects one winner per category. Jury members do not judge categories where they have a conflict of interest.'],
