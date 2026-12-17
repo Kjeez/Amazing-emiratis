@@ -197,8 +197,8 @@
 .bars, .tapPrev, .tapNext { display: none; }
 
 @media (max-width: 640px) {
-  /* The hero fills the rest of the first screen, under the header and the Stories row. */
-  .hero { min-height: max(460px, calc(100svh - var(--mast-h, 61px) - 104px)); }
+  /* The hero fills the rest of the first screen, under the header. */
+  .hero { min-height: max(460px, calc(100svh - var(--mast-h, 61px))); }
 
   .bars { position: absolute; z-index: 5; top: 12px; left: var(--gutter); right: var(--gutter); display: flex; gap: 4px; }
   .bar { position: relative; flex: 1 1 0; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .32); }

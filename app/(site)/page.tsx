@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import Countdown from '@/components/Countdown';
 import EmiratesSwitcher, { type SwitcherEmirate } from '@/components/home/EmiratesSwitcher';
@@ -14,7 +13,7 @@ import { EMIRATES } from '@/lib/content/emirates';
 import { MASTER_STORIES } from '@/lib/content/master';
 import { MEDIA } from '@/lib/content/media';
 import { collectionPeople, COLLECTIONS, getPerson, SPOTLIGHT, SPOTLIGHT_LEAD, type Collection, type Person } from '@/lib/content/people';
-import { blurFor, emiratePhoto, personPhoto, photo, storyPhoto } from '@/lib/content/photos';
+import { blurFor, emiratePhoto, photo, storyPhoto } from '@/lib/content/photos';
 import { getPressRelease, PRESS_RELEASES } from '@/lib/content/press';
 import { getStory, shortDate, storiesByDate, type Story } from '@/lib/content/stories';
 import styles from './page.module.css';
@@ -72,36 +71,6 @@ function masterSlides(): HeroSlide[] {
       links,
     }];
   });
-}
-
-/**
- * Phones only: a sideways row of round portraits with a gold ring, like the "stories" row in social
- * apps. The people come from the hero profile, the Spotlight and the three collections, in that order.
- */
-function StoryBubbles() {
-  const slugs = ['hamdan-bin-mohammed', SPOTLIGHT_LEAD, ...SPOTLIGHT, ...COLLECTIONS.she.people, ...COLLECTIONS.young.people, ...COLLECTIONS.beyond.people];
-  const people = [...new Set(slugs)]
-    .map(getPerson)
-    .filter((p): p is Person => Boolean(p))
-    .map((p) => ({ p, pic: personPhoto(p.name) }))
-    .filter((x) => x.pic)
-    .slice(0, 14);
-  if (people.length < 4) return null;
-  const first = (name: string) => name.replace(/^(Sheikh|Sheikha|Dr\.?)\s+/i, '').split(' ')[0];
-  return (
-    <nav className={styles.bubbles} aria-label="Featured people" data-no-rv>
-      {people.map(({ p, pic }, i) => (
-        <Link key={p.slug} href={`/profiles/${p.slug}`} className={styles.bubble}>
-          <span className={styles.bubbleRing}>
-            <span className={styles.bubbleImg}>
-              <Image src={pic!.src} alt="" fill sizes="64px" priority={i < 5} placeholder={pic!.blur ? 'blur' : 'empty'} blurDataURL={pic!.blur} />
-            </span>
-          </span>
-          <span className={styles.bubbleName}>{first(p.name)}</span>
-        </Link>
-      ))}
-    </nav>
-  );
 }
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -165,9 +134,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Phones: Stories row of featured people above the hero */}
-      <StoryBubbles />
-
       {/* 1. Master Story */}
       <HeroCarousel slides={heroSlides} />
 
